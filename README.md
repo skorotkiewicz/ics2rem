@@ -18,6 +18,7 @@ This project provides a simple workflow for importing calendar events from ICS f
 
 ```bash
 python ics2rem.py your-calendar.ics > cal.rem
+mkdir ~/.reminders && mv cal.rem ~/.reminders 
 ```
 
 ### Check Reminders
@@ -47,7 +48,7 @@ To run reminders automatically via cron:
 
 2. Add to crontab (`crontab -e`):
    ```sh
-   0 0,3 * * * DISPLAY=:0 XAUTHORITY=$(find /tmp -maxdepth 1 -name "xauth_*" | head -n 1) /home/mod/Dev/Python/remind/remind_check.sh 2>&1
+   0 0,3 * * * DISPLAY=:0 XAUTHORITY=$(find /tmp -maxdepth 1 -name "xauth_*" | head -n 1) /home/$USER/remind/remind_check.sh 2>&1
    ```
 
 This runs reminders at midnight and 3 AM daily.

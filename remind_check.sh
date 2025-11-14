@@ -1,9 +1,9 @@
 #!/bin/bash
 
-REMFILE="/home/mod/Dev/Python/remind/cal.rem"
+REMDIR="/home/$USER/.reminders"
 
 #show only todays events
-OUTPUT=$(remind -h "$REMFILE") # remind -n "$REMFILE"
+OUTPUT=$(remind -h "$REMDIR")
 
 if [ -z "$OUTPUT" ]; then
     exit 0
