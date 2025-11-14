@@ -2,7 +2,8 @@
 
 REMFILE="/home/mod/Dev/Python/remind/cal.rem"
 
-OUTPUT=$(remind "$REMFILE") # remind -n "$REMFILE"
+#show only todays events
+OUTPUT=$(remind -h "$REMFILE") # remind -n "$REMFILE"
 
 if [ -z "$OUTPUT" ]; then
     exit 0
